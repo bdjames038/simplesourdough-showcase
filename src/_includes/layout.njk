@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if title %}{{ title }} – Simple Sourdough{% else %}Simple Sourdough{% endif %}</title>
+
+  <meta name="theme-color" content="#e6ddcf" />
+
+  <meta name="description" content="Simple, no-nonsense guides to sourdough starters, bread and pizza." />
+  <meta property="og:site_name" content="Simple Sourdough" />
+  <meta property="og:title" content="{% if title and title != 'Home' %}{{ title }} – {% endif %}Simple Sourdough" />
+  <meta property="og:description" content="Simple, no-nonsense guides to sourdough starters, bread and pizza." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.simplesourdough.co.uk{{ page.url }}" />
+  <meta property="og:image" content="https://www.simplesourdough.co.uk{{ ogImage or '/images/og-index.jpg' }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="629" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner header-bar">
+      <div class="brand">
+  <a href="/" class="site-brand">
+    <span class="brand-title">Simple Sourdough</span>
+    <span class="brand-tagline">No-Bullsh#t Bread</span>
+  </a>
+</div>
+
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav-grid">
+          <li><a href="/starter/" class="{{ 'active' if page.url == '/starter/' else '' }}">Starter</a></li>
+          <li><a href="/bread/"   class="{{ 'active' if page.url == '/bread/' else '' }}">Bread</a></li>
+          <li><a href="/pizza/"   class="{{ 'active' if page.url == '/pizza/' else '' }}">Pizza</a></li>
+          <li><a href="/gallery/" class="{{ 'active' if page.url == '/gallery/' else '' }}">Gallery</a></li>
+
+          <!-- More dropdown -->
+          <li class="nav-more">
+            <button
+              type="button"
+              class="nav-pill nav-more-toggle {{ 'active' if page.url == '/discard/' or page.url == '/equipment/' or page.url == '/bs/' else '' }}"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="moreMenu"
+            >
+              More
+            </button>
+
+            <div class="nav-more-menu" id="moreMenu" role="menu" aria-label="More">
+              <a role="menuitem" href="/discard/"   class="{{ 'active' if page.url == '/discard/' else '' }}">Discard</a>
+              <a role="menuitem" href="/equipment/" class="{{ 'active' if page.url == '/equipment/' else '' }}">Equipment</a>
+              <a role="menuitem" href="/bs/"        class="{{ 'active' if page.url == '/bs/' else '' }}">BS</a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    {% if heroImage %}
+      <div class="hero-wrap" aria-hidden="true">
+        <img class="hero" src="{{ heroImage }}" alt="" loading="eager" fetchpriority="high" decoding="async" sizes="100vw">
+        <div class="hero-fade"></div>
+      </div>
+    {% endif %}
+  </header>
+
+  <main id="main" class="site-main">
+    <div class="container">
+      <article class="prose">
+        {{ content | safe }}
+      </article>
+    </div>
+  </main>
+
+<section class="section soft socials">
+  <span class="kicker">Socials</span>
+  <h2>For more, find me here:</h2>
+
+  <div class="social-links">
+    <a href="https://instagram.com/no_bs_bread/"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 3.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5zm4.75-.9a1.05 1.05 0 1 1 0 2.1a1.05 1.05 0 0 1 0-2.1z"/>
+      </svg>
+      Instagram
+    </a>
+
+    <a href="https://tiktok.com/@no_bs_bread" 
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M16.5 1c.7 3.6 2.9 5.8 6.5 6.5v4.2c-2.3 0-4.4-.7-6.5-2v6.6a7.3 7.3 0 1 1-7.3-7.3c.5 0 1 .1 1.5.2v4.3a3 3 0 1 0 2.3 2.9V1h3.5z"/>
+      </svg>
+      TikTok
+    </a>
+
+    <a href="https://youtube.com/@no_bs_bread" 
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M23 7.5s-.2-1.7-.8-2.5c-.8-.9-1.7-.9-2.1-1C17.2 3.7 12 3.7 12 3.7h0s-5.2 0-8.1.3c-.4.1-1.3.1-2.1 1C1.2 5.8 1 7.5 1 7.5S.8 9.6.8 11.7v.6c0 2.1.2 4.2.2 4.2s.2 1.7.8 2.5c.8.9 1.9.9 2.4 1 1.7.2 7.8.3 7.8.3s5.2 0 8.1-.3c.4-.1 1.3-.1 2.1-1c.6-.8.8-2.5.8-2.5s.2-2.1.2-4.2v-.6c0-2.1-.2-4.2-.2-4.2zM10 15.3V8.7l6 3.3-6 3.3z"/>
+      </svg>
+      YouTube
+    </a>
+  </div>
+</section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; {{ year }} Simple Sourdough. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+name: Build and Deploy Site
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'infra/**'
+      - '.github/workflows/infra.yml'
+  workflow_dispatch:
+
+# Least privilege: the job only needs to read the repo. Deployment uses the SWA token secret.
+permissions:
+  contents: read
+
+# Never run two deployments at once; a newer push supersedes a queued one.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  build_and_deploy_job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      # Third-party actions are pinned to full commit SHAs (version in comment).
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      # eleventy-img skips any output file that already exists, so caching the
+      # generated /img folder (not .cache, which is only used for remote images)
+      # keeps unchanged builds fast. Exact key only: no restore-keys, so
+      # variants of deleted/changed images never carry over into the deploy.
+      - name: Cache optimised images
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: _site/img
+          key: eleventy-img-${{ hashFiles('src/images/**', '.eleventy.js', 'package-lock.json') }}
+
+      - name: Install dependencies (locked)
+        run: npm ci
+
+      - name: Build site (Eleventy)
+        run: npx @11ty/eleventy
+
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: "/"
+          output_location: "_site"

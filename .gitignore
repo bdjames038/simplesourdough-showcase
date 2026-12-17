@@ -1,0 +1,9 @@
+_site
+node_modules/
+.cache/
+.DS_Store
+
+
+# Gallery inbox: raw phone photos (contain GPS) must never be committed or published
+src/images/gallery/_inbox/*
+!src/images/gallery/_inbox/.gitkeep
